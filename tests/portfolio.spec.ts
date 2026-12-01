@@ -73,6 +73,29 @@ test.describe('Portfólio', () => {
   });
 });
 
+test.describe('Animações', () => {
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    test(`fundo do hero se move (movimento: ${reducedMotion})`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion });
+      await page.goto('./');
+      const canvas = page.locator('#heroCanvas');
+      await expect(canvas).toHaveAttribute('data-engine', /.+/);
+      const antes = await canvas.evaluate((c: HTMLCanvasElement) => c.toDataURL());
+      await page.waitForTimeout(800);
+      const depois = await canvas.evaluate((c: HTMLCanvasElement) => c.toDataURL());
+      expect(depois).not.toBe(antes);
+    });
+  }
+
+  test('com "reduzir movimento" nada fica piscando', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./');
+    const infinitas = await page.evaluate(() =>
+      document.getAnimations().filter((a) => a.effect?.getTiming().iterations === Infinity).length);
+    expect(infinitas).toBe(0);
+  });
+});
+
 test.describe('Desktop', () => {
   test.skip(({ isMobile }) => isMobile, 'só desktop');
 

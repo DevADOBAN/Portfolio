@@ -130,7 +130,7 @@ export async function initHeroField(canvas: HTMLCanvasElement) {
   });
   hero.addEventListener('pointerleave', () => { mouse.active = false; });
 
-  new ResizeObserver(() => { measure(); field.resize(w, h); if (reduce) draw(); }).observe(canvas);
+  new ResizeObserver(() => { measure(); field.resize(w, h); }).observe(canvas);
 
   function draw() {
     ctx!.clearRect(0, 0, w, h);
@@ -148,12 +148,12 @@ export async function initHeroField(canvas: HTMLCanvasElement) {
     }
   }
 
-  if (reduce) { field.step(0, 0, 0, false); draw(); return; }
-
+  // O fundo sempre se move; com "reduzir movimento" ligado ele só anda mais devagar.
+  const speed = reduce ? 0.35 : 1;
   let visible = true, last = performance.now();
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
   const loop = (t: number) => {
-    const dt = (t - last) / 16.67; last = t;
+    const dt = ((t - last) / 16.67) * speed; last = t;
     if (visible && !document.hidden) { field.step(dt, mouse.x, mouse.y, mouse.active); draw(); }
     requestAnimationFrame(loop);
   };
