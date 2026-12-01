@@ -8,7 +8,6 @@ Site profissional de **David Anderson**, desenvolvedor Fullstack & QA em Fortale
 
 | Parte | Tecnologia |
 |---|---|
-| Framework | [Astro](https://astro.build): gera HTML estático e só envia JavaScript onde há interação |
 | Linguagem | **TypeScript** em modo estrito |
 | Estilo | **Tailwind CSS v4** |
 | Fundo interativo do hero | **Rust** compilado para **WebAssembly**, com versão equivalente em TypeScript de reserva |
