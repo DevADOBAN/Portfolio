@@ -1,0 +1,72 @@
+---
+import Icon from './Icon.astro';
+import { featured } from '../data/site';
+import { withBase } from '../lib/base';
+import github from '../data/github.json';
+
+const featuredNames = new Set(featured.map((p) => p.repo.toLowerCase()));
+const stars = new Map(github.repos.map((r) => [r.name.toLowerCase(), r.stars]));
+const others = github.repos.filter((r) => !featuredNames.has(r.name.toLowerCase()));
+const languages = [...new Set(others.map((r) => r.language).filter(Boolean))] as string[];
+
+const langColor: Record<string, string> = {
+  JavaScript: '#f1e05a', Python: '#3572A5', CSS: '#663399', HTML: '#e34c26', TypeScript: '#3178c6', Rust: '#dea584', PHP: '#4F5D95',
+};
+---
+<section id="projetos" class="section section-alt">
+  <div class="container-x">
+    <header class="section-title reveal"><span>04</span><h2>Projetos em destaque</h2></header>
+
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {featured.map((p) => (
+        <article class="project-card spotlight reveal">
+          <div class="project-media">
+            <img src={withBase(p.image)} alt={p.imageAlt} width={p.width} height={p.height} loading="lazy" decoding="async" class={p.contain ? '!object-contain p-6' : ''} />
+            <span class="badge">{p.badge}</span>
+          </div>
+          <div class="flex flex-1 flex-col gap-4 p-6">
+            <h3 class="text-xl font-bold">{p.title}</h3>
+            <p class="flex-1 text-[15px] leading-relaxed text-muted">{p.text}</p>
+            <ul class="flex flex-wrap gap-1.5">{p.tags.map((t) => <li class="tag">{t}</li>)}</ul>
+            <div class="flex items-center justify-between border-t border-line pt-4">
+              <span class="flex items-center gap-1.5 text-sm text-dim"><Icon name="star" size={14} class="text-[#e3b341]" /> {stars.get(p.repo.toLowerCase()) ?? 0}</span>
+              <div class="flex gap-4">
+                {p.demo && <a href={p.demo} target="_blank" rel="noopener" class="link-accent">Ver site <Icon name="external" size={14} /></a>}
+                <a href={`https://github.com/DevADOBAN/${p.repo}`} target="_blank" rel="noopener" class="link-accent">Código <Icon name="external" size={14} /></a>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="reveal mt-20">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h3 class="text-2xl font-bold">Mais no GitHub</h3>
+          <p class="mt-1 text-sm text-dim">Atualizado automaticamente todo dia.</p>
+        </div>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar repositórios por linguagem" id="repoFilters">
+          <button type="button" class="tab" data-lang="all" aria-pressed="true" aria-selected="true">Todos</button>
+          {languages.map((l) => <button type="button" class="tab" data-lang={l} aria-pressed="false" aria-selected="false">{l}</button>)}
+        </div>
+      </div>
+
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" id="repoList">
+        {others.map((r) => (
+          <li class="repo" data-lang={r.language ?? ''}>
+            <div class="flex items-center justify-between gap-3">
+              <a href={r.url} target="_blank" rel="noopener" class="truncate font-semibold hover:text-accent">{r.name.replace(/-/g, ' ')}</a>
+              {r.homepage && <a href={r.homepage} target="_blank" rel="noopener" class="shrink-0 text-dim hover:text-accent" aria-label={`Abrir ${r.name} no ar`}><Icon name="external" size={15} /></a>}
+            </div>
+            <p class="line-clamp-2 flex-1 text-sm text-muted">{r.description || 'Sem descrição.'}</p>
+            <div class="flex items-center gap-4 text-xs text-dim">
+              {r.language && <span class="flex items-center gap-1.5"><span class="lang-dot" style={`background:${langColor[r.language] ?? '#888'}`}></span>{r.language}</span>}
+              <span class="flex items-center gap-1"><Icon name="star" size={12} /> {r.stars}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

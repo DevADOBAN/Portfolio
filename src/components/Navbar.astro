@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+
+const links = [
+  { href: '#sobre', label: 'Sobre' },
+  { href: '#experiencia', label: 'Experiência' },
+  { href: '#stack', label: 'Stack' },
+  { href: '#projetos', label: 'Projetos' },
+  { href: '#contato', label: 'Contato' },
+];
+---
+<header class="navbar" id="navbar">
+  <div class="container-x flex h-16 items-center justify-between gap-6">
+    <a href="#home" class="logo" aria-label="D.Anderson, voltar ao início">D<span>.</span>ANDERSON</a>
+
+    <nav aria-label="Principal" class="hidden md:block">
+      <ul class="flex items-center gap-8">
+        {links.map((l) => <li><a class="nav-link" href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button type="button" data-open-palette class="hidden items-center gap-2.5 rounded-lg border border-line bg-panel px-3 py-2 text-sm text-muted transition-colors hover:border-line-strong hover:text-fg sm:flex" aria-label="Abrir paleta de comandos">
+        <Icon name="search" size={15} />
+        <span>Buscar</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" id="menuBtn" class="flex size-10 items-center justify-center rounded-lg border border-line text-fg md:hidden" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+        <Icon name="menu" size={20} class="menu-open" />
+        <Icon name="close" size={20} class="menu-close hidden" />
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobileMenu" aria-label="Menu" class="hidden border-t border-line bg-ink/95 backdrop-blur md:hidden">
+    <ul class="container-x flex flex-col py-3">
+      {links.map((l) => <li><a class="block py-3 text-lg font-medium text-muted hover:text-fg" href={l.href}>{l.label}</a></li>)}
+      <li><button type="button" data-open-palette class="flex w-full items-center gap-2 py-3 text-lg font-medium text-muted"><Icon name="search" /> Buscar</button></li>
+    </ul>
+  </nav>
+</header>

@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+---
+<dialog class="palette" id="palette" aria-label="Paleta de comandos">
+  <div class="flex items-center gap-3 border-b border-line px-4 py-3.5">
+    <Icon name="search" class="text-dim" />
+    <input
+      type="text"
+      id="paletteInput"
+      class="flex-1 bg-transparent text-[16px] text-fg outline-none placeholder:text-dim"
+      placeholder="Ir para seção, copiar e-mail, baixar CV…"
+      autocomplete="off"
+      role="combobox"
+      aria-expanded="true"
+      aria-controls="paletteList"
+      aria-label="Buscar comando"
+    />
+    <kbd>Esc</kbd>
+  </div>
+  <ul id="paletteList" role="listbox" class="max-h-[50vh] overflow-y-auto p-2"></ul>
+  <p class="border-t border-line px-4 py-2.5 text-xs text-dim">
+    <kbd>↑</kbd> <kbd>↓</kbd> navegar · <kbd>Enter</kbd> abrir
+  </p>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>

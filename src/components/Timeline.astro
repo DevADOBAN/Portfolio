@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import { experience, education, type TimelineItem } from '../data/site';
+
+const columns: { title: string; icon: 'briefcase' | 'graduation'; items: TimelineItem[] }[] = [
+  { title: 'Experiência', icon: 'briefcase', items: experience },
+  { title: 'Formação', icon: 'graduation', items: education },
+];
+---
+<section id="experiencia" class="section section-alt">
+  <div class="container-x">
+    <header class="section-title reveal"><span>02</span><h2>Experiência e formação</h2></header>
+
+    <div class="grid gap-14 md:grid-cols-2">
+      {columns.map((col) => (
+        <div>
+          <h3 class="mb-8 flex items-center gap-2.5 text-lg font-semibold">
+            <Icon name={col.icon} class="text-accent" /> {col.title}
+          </h3>
+          <ol class="timeline">
+            {col.items.map((item) => (
+              <li class="tl-item reveal">
+                <p class="font-mono text-xs text-accent">{item.period}</p>
+                <h4 class="mt-1.5 text-lg font-semibold">{item.title} <span class="font-normal text-dim">· {item.org}</span></h4>
+                <p class="mt-2 text-[15px] leading-relaxed text-muted">{item.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

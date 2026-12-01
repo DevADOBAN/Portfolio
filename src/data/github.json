@@ -1,0 +1,126 @@
+{
+  "generatedAt": "2026-12-01T22:24:26+00:00",
+  "profile": {
+    "publicRepos": 17,
+    "followers": 66
+  },
+  "repos": [
+    {
+      "name": "Relogio-Mundial",
+      "description": "Olha la",
+      "language": "JavaScript",
+      "stars": 1,
+      "url": "https://github.com/DevADOBAN/Relogio-Mundial",
+      "homepage": "https://devadoban.github.io/Relogio-Mundial/",
+      "updated": "2026-09-22T21:08:57Z"
+    },
+    {
+      "name": "Linktree",
+      "description": "Um Linktree moderno, responsivo e personalizável, com modo escuro/claro e efeito de chuva pixelada no fundo para destacar seus principais links em uma página única.",
+      "language": "CSS",
+      "stars": 0,
+      "url": "https://github.com/DevADOBAN/Linktree",
+      "homepage": "https://devadoban.github.io/Linktree/",
+      "updated": "2025-12-15T14:46:44Z"
+    },
+    {
+      "name": "Taskhub",
+      "description": "Projeto full-stack com API REST, interface responsiva e testes automatizados.",
+      "language": "Python",
+      "stars": 0,
+      "url": "https://github.com/DevADOBAN/Taskhub",
+      "homepage": null,
+      "updated": "2025-12-09T14:35:49Z"
+    },
+    {
+      "name": "Fortal-T.I",
+      "description": "Bem vindos a T.I de Fortal & Ceará",
+      "language": null,
+      "stars": 0,
+      "url": "https://github.com/DevADOBAN/Fortal-T.I",
+      "homepage": null,
+      "updated": "2025-12-08T14:31:55Z"
+    },
+    {
+      "name": "Snake-Game",
+      "description": "",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/DevADOBAN/Snake-Game",
+      "homepage": null,
+      "updated": "2025-12-08T13:40:31Z"
+    },
+    {
+      "name": "Conversor-de-Moedas",
+      "description": "Segundo Mini projeto feito em Python",
+      "language": "Python",
+      "stars": 0,
+      "url": "https://github.com/DevADOBAN/Conversor-de-Moedas",
+      "homepage": null,
+      "updated": "2025-08-06T10:10:31Z"
+    },
+    {
+      "name": "Lampada",
+      "description": "",
+      "language": "CSS",
+      "stars": 0,
+      "url": "https://github.com/DevADOBAN/Lampada",
+      "homepage": "https://devadoban.github.io/Lampada/",
+      "updated": "2025-06-24T22:38:54Z"
+    },
+    {
+      "name": "NEWSSite",
+      "description": "Um desafio proposto por um amigo por enquanto incompleto",
+      "language": "HTML",
+      "stars": 0,
+      "url": "https://github.com/DevADOBAN/NEWSSite",
+      "homepage": null,
+      "updated": "2025-06-24T02:33:51Z"
+    },
+    {
+      "name": "Lista-de-Tarefas",
+      "description": "",
+      "language": "CSS",
+      "stars": 1,
+      "url": "https://github.com/DevADOBAN/Lista-de-Tarefas",
+      "homepage": "https://devadoban.github.io/Lista-de-Tarefas/",
+      "updated": "2025-06-06T22:04:47Z"
+    },
+    {
+      "name": "Jogo-da-Velha",
+      "description": "Jogo da Velha",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/DevADOBAN/Jogo-da-Velha",
+      "homepage": "https://devadoban.github.io/Jogo-da-Velha/",
+      "updated": "2025-06-05T22:12:54Z"
+    },
+    {
+      "name": "Bloodborne---site",
+      "description": "",
+      "language": "CSS",
+      "stars": 0,
+      "url": "https://github.com/DevADOBAN/Bloodborne---site",
+      "homepage": "https://devadoban.github.io/Bloodborne---site/",
+      "updated": "2025-06-05T03:55:46Z"
+    },
+    {
+      "name": "Curriculo",
+      "description": "",
+      "language": null,
+      "stars": 1,
+      "url": "https://github.com/DevADOBAN/Curriculo",
+      "homepage": null,
+      "updated": "2025-06-05T03:24:31Z"
+    },
+    {
+      "name": "Calculadora",
+      "description": "Um mini projeto de uma Calculadora Basica",
+      "language": "JavaScript",
+      "stars": 1,
+      "url": "https://github.com/DevADOBAN/Calculadora",
+      "homepage": "https://devadoban.github.io/Calculadora/",
+      "updated": "2025-06-04T22:09:25Z"
+    }
+  ]
+}

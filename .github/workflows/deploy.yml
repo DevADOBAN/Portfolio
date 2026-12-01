@@ -1,0 +1,90 @@
+name: Build, testar e publicar
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # atualiza os números do GitHub todo dia às 06:00 de Fortaleza (09:00 UTC)
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # ---------- Python: dados do GitHub ----------
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Buscar dados do GitHub
+        run: python -I scripts/fetch_github.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # ---------- Rust → WebAssembly ----------
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: wasm
+      - name: Testes do Rust
+        run: cargo test --manifest-path wasm/Cargo.toml
+      - name: Instalar wasm-bindgen (mesma versão do Cargo.lock)
+        run: |
+          cargo generate-lockfile --manifest-path wasm/Cargo.toml
+          VER=$(cargo metadata --manifest-path wasm/Cargo.toml --format-version 1 \
+            | python -c 'import json,sys; print(next(p["version"] for p in json.load(sys.stdin)["packages"] if p["name"]=="wasm-bindgen"))')
+          cargo install wasm-bindgen-cli --version "$VER" --locked
+      - name: Compilar WebAssembly
+        run: |
+          cargo build --manifest-path wasm/Cargo.toml --release --target wasm32-unknown-unknown
+          wasm-bindgen wasm/target/wasm32-unknown-unknown/release/hero_field.wasm --target web --out-dir src/wasm/pkg
+
+      # ---------- Node: Astro + TypeScript + Tailwind ----------
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Checar tipos
+        run: npx astro check
+
+      # ---------- Playwright: testes de ponta a ponta (também gera o build) ----------
+      - run: npx playwright install --with-deps chromium
+      - name: Testes E2E
+        run: npm test
+        env:
+          CI: true
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

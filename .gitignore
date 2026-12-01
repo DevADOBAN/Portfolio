@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+wasm/target/
+src/wasm/pkg/
+test-results/
+playwright-report/
+__pycache__/

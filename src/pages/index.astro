@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Timeline from '../components/Timeline.astro';
+import Stack from '../components/Stack.astro';
+import Projects from '../components/Projects.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import CommandPalette from '../components/CommandPalette.astro';
+---
+<Base>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <Navbar />
+  <main id="conteudo">
+    <Hero />
+    <About />
+    <Timeline />
+    <Stack />
+    <Projects />
+    <Contact />
+  </main>
+  <Footer />
+  <CommandPalette />
+</Base>
+
+<script>
+  import '../scripts/main';
+</script>

@@ -1,0 +1,26 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+import { skills, skillCategories } from '../data/site';
+---
+<section id="stack" class="section">
+  <div class="container-x">
+    <header class="section-title reveal"><span>03</span><h2>Stack</h2></header>
+
+    <div class="reveal mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Filtrar tecnologias" id="stackTabs">
+      {skillCategories.map((c, i) => (
+        <button type="button" role="tab" class="tab" data-filter={c.id} aria-selected={i === 0 ? 'true' : 'false'}>{c.label}</button>
+      ))}
+    </div>
+
+    <ul class="reveal grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" id="skillsGrid" aria-live="polite">
+      {skills.map((s) => (
+        <li class="skill spotlight" data-cat={s.cat}>
+          {s.icon.startsWith('http')
+            ? <img src={s.icon} alt="" width="28" height="28" loading="lazy" decoding="async" class={s.invert ? 'invert' : ''} />
+            : <Icon name={s.icon as IconName} size={28} class="text-accent" />}
+          <span>{s.name}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

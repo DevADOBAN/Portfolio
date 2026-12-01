@@ -1,0 +1,46 @@
+---
+import { profile } from '../data/site';
+import github from '../data/github.json';
+
+const years = new Date().getFullYear() - profile.startedCoding;
+const stats = [
+  { value: github.profile.publicRepos, suffix: '', label: 'Repositórios públicos' },
+  { value: github.profile.followers, suffix: '', label: 'Seguidores no GitHub' },
+  { value: years, suffix: '+', label: 'Anos programando' },
+  { value: 3, suffix: '', label: 'Idiomas: português, inglês e espanhol' },
+];
+---
+<section id="sobre" class="section">
+  <div class="container-x">
+    <header class="section-title reveal"><span>01</span><h2>Sobre mim</h2></header>
+
+    <div class="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
+      <div class="reveal space-y-5 text-[17px] leading-relaxed text-muted">
+        <p class="text-xl leading-relaxed text-fg">
+          Sou desenvolvedor fullstack e QA baseado em <strong>Fortaleza, Ceará</strong>. Gosto de cuidar do caminho inteiro: modelar o banco,
+          escrever a API, montar a interface e provar com testes que tudo continua funcionando.
+        </p>
+        <p>
+          No dia a dia testo endpoints no Postman, consulto bancos pelo DBeaver, acompanho métricas no Grafana e leio logs até achar a causa
+          de um erro, em vez de só tratar o sintoma.
+        </p>
+        <p>
+          Hoje sou instrutor de informática e desenvolvimento web na Centerlid. Antes, passei quase dois anos no atendimento da Concentrix,
+          o que me deu olhar de usuário e paciência para entender o problema antes de resolver. Estou terminando Análise e Desenvolvimento
+          de Sistemas e me aprofundando em segurança da informação.
+        </p>
+      </div>
+
+      <div class="reveal grid grid-cols-2 gap-4 self-start">
+        {stats.map((s) => (
+          <div class="stat spotlight">
+            <p class="text-4xl font-bold tracking-tight">
+              <span data-count={s.value}>{s.value}</span><span class="text-accent">{s.suffix}</span>
+            </p>
+            <p class="mt-2 text-sm leading-snug text-muted">{s.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

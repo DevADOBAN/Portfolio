@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+import { builtWith, profile } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="border-t border-line py-10">
+  <div class="container-x flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+    <div>
+      <p class="text-sm text-muted">© {year} {profile.name}. Todos os direitos reservados.</p>
+      <p class="mt-1.5 text-xs text-dim">Feito com {builtWith.join(', ')}.</p>
+    </div>
+    <div class="flex items-center gap-4">
+      <p class="hidden text-xs text-dim sm:block">Pressione <kbd>Ctrl</kbd> <kbd>K</kbd> para navegar</p>
+      <a href="#home" class="btn btn-icon size-10" aria-label="Voltar ao topo"><Icon name="arrow-up" size={16} /></a>
+    </div>
+  </div>
+</footer>

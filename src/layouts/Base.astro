@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import { profile, skills } from '../data/site';
+
+interface Props { title?: string; description?: string }
+const {
+  title = `${profile.name} | ${profile.role}`,
+  description = 'David Anderson, desenvolvedor Fullstack e QA em Fortaleza, Ceará. Python, JavaScript, Node.js, Rust, PHP, testes automatizados e segurança da informação.',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.fullName,
+  alternateName: 'D.Anderson',
+  jobTitle: profile.role,
+  url: canonical.href,
+  image: profile.avatar,
+  email: `mailto:${profile.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Fortaleza', addressRegion: 'CE', addressCountry: 'BR' },
+  alumniOf: 'Estácio',
+  knowsAbout: skills.map((s) => s.name),
+  sameAs: Object.values(profile.links),
+};
+const favicon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%23ff2b2b' stroke-width='1.5'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='800' font-size='13' text-anchor='middle' fill='%23fff'%3EDA%3C/text%3E%3C/svg%3E";
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.fullName} />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="icon" href={favicon} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={profile.avatar} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:creator" content="@AD0Ban" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

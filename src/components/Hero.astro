@@ -1,0 +1,55 @@
+---
+import Icon from './Icon.astro';
+import { profile } from '../data/site';
+import { withBase } from '../lib/base';
+---
+<section id="home" class="relative flex min-h-[100svh] items-center overflow-hidden pt-16">
+  <canvas id="heroCanvas" class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <div class="container-x relative grid items-center gap-14 py-16 lg:grid-cols-[1.25fr_1fr]">
+    <div>
+      <p class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-line bg-panel/70 px-3.5 py-1.5 text-sm text-muted backdrop-blur">
+        <span class="status-dot"></span> Disponível para novas oportunidades
+      </p>
+      <h1 class="text-[clamp(2.9rem,8vw,5.6rem)] font-extrabold leading-[.95] tracking-[-0.035em]">
+        {profile.name}
+      </h1>
+      <p class="mt-5 text-[clamp(1.25rem,2.6vw,1.75rem)] font-semibold text-muted">
+        Desenvolvedor <span id="roleRotator" class="text-fg" aria-live="polite" data-roles={JSON.stringify(profile.roles)}>{profile.roles[0]}</span><span class="caret" aria-hidden="true"></span>
+      </p>
+      <p class="mt-6 max-w-[54ch] text-[17px] leading-relaxed text-muted">
+        Construo aplicações web de ponta a ponta, da API ao front-end, e provo com testes automatizados que funcionam.
+        Monitoro com Grafana, investigo logs e testo APIs no Postman. Estudante de ADS em Fortaleza, com foco crescente em segurança.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center gap-3">
+        <a href="#projetos" class="btn btn-primary magnetic">Ver projetos <Icon name="arrow-down" size={16} /></a>
+        <a href={withBase(profile.cv)} download class="btn btn-secondary magnetic"><Icon name="download" size={16} /> Baixar CV</a>
+        <a href={profile.links.github} target="_blank" rel="noopener" class="btn btn-icon magnetic" aria-label="GitHub"><Icon name="github" size={18} /></a>
+        <a href={profile.links.linkedin} target="_blank" rel="noopener" class="btn btn-icon magnetic" aria-label="LinkedIn"><Icon name="linkedin" size={18} /></a>
+      </div>
+    </div>
+
+    <aside class="profile-card hidden sm:block" id="profileCard" aria-label="Resumo do perfil">
+      <div class="flex items-center gap-4">
+        <img src={profile.avatar} alt={`Foto de ${profile.name}`} width="72" height="72" class="size-[72px] rounded-full border-2 border-accent/70 object-cover" fetchpriority="high" />
+        <div>
+          <p class="text-lg font-bold">D.Anderson</p>
+          <p class="font-mono text-sm text-dim">@{profile.handle}</p>
+        </div>
+      </div>
+      <dl class="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-5 text-sm">
+        <div><dt class="text-dim">Local</dt><dd class="font-medium">{profile.location}</dd></div>
+        <div><dt class="text-dim">Foco</dt><dd class="font-medium">Fullstack · QA</dd></div>
+        <div><dt class="text-dim">Formação</dt><dd class="font-medium">ADS · Estácio</dd></div>
+        <div><dt class="text-dim">Idiomas</dt><dd class="font-medium">PT · EN · ES</dd></div>
+      </dl>
+      <pre class="mt-6 overflow-x-auto rounded-lg border border-line bg-ink p-4 font-mono text-[13px] leading-relaxed text-muted"><code><span class="code-k">def</span> <span class="code-f">entregar</span>(feature):
+    codigo = construir(feature)
+    <span class="code-k">assert</span> testar(codigo)
+    <span class="code-k">return</span> deploy(codigo)</code></pre>
+    </aside>
+  </div>
+
+  <a href="#sobre" class="scroll-hint" aria-label="Rolar para a seção Sobre"></a>
+</section>
